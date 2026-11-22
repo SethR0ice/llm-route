@@ -1,0 +1,11 @@
+{
+  "name": "llm-route",
+  "version": "1.0.0",
+  "description": "Ask for an answer, not a model: health-ranked fallback across many LLM providers, zero dependencies.",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
