@@ -1,5 +1,11 @@
 # llm-route
 
+[![npm](https://img.shields.io/npm/v/llm-route)](https://www.npmjs.com/package/llm-route) ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+
+```sh
+npm i llm-route
+```
+
 Ask for an answer, not a model. `llm-route` picks which LLM to call from live provider health, falls through to the next one when a call fails, and keeps spending and privacy rules in one config object instead of in every app.
 
 ```js
