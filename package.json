@@ -2,6 +2,26 @@
   "name": "llm-route",
   "version": "1.0.0",
   "description": "Ask for an answer, not a model: health-ranked fallback across many LLM providers, zero dependencies.",
+  "keywords": [
+    "llm",
+    "ai",
+    "router",
+    "fallback",
+    "openai",
+    "anthropic",
+    "gemini",
+    "groq",
+    "zero-dependency"
+  ],
+  "author": "R0ice (https://r0ice.com)",
+  "homepage": "https://github.com/SethR0ice/llm-route#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SethR0ice/llm-route.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SethR0ice/llm-route/issues"
+  },
   "main": "index.js",
   "license": "MIT",
   "scripts": {
