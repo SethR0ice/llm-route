@@ -1,5 +1,7 @@
 # llm-route
 
+![CI](https://github.com/SethR0ice/llm-route/actions/workflows/ci.yml/badge.svg)
+
 [![npm](https://img.shields.io/npm/v/llm-route)](https://www.npmjs.com/package/llm-route) ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ```sh
