@@ -2,7 +2,7 @@
 // node examples/ask.js "What is a good name for a cat?"
 // Needs at least one key from the providers below in your environment
 // (GROQ_API_KEY, OPENROUTER_API_KEY), or a local Ollama on port 11434.
-// Model names change often: check each provider's model list and edit MODELS.
+// Model names change often (checked 2026-11-23): edit MODELS, or use `npx llm-route`, which finds them itself.
 const { createRouter, createHealth, openaiCompatible } = require('..');
 
 const providers = {
@@ -11,8 +11,8 @@ const providers = {
   ollama: { baseUrl: 'http://localhost:11434/v1' }, // no key
 };
 const MODELS = {
-  'groq-llama': { provider: 'groq', model: 'llama-3.1-8b-instant' },
-  'openrouter-free': { provider: 'openrouter', model: 'meta-llama/llama-3.1-8b-instruct:free' },
+  'groq-oss': { provider: 'groq', model: 'openai/gpt-oss-20b' },
+  'openrouter-free': { provider: 'openrouter', model: 'google/gemma-4-31b-it:free' },
   'ollama-local': { provider: 'ollama', model: 'llama3.1' },
 };
 

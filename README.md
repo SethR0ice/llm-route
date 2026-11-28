@@ -17,10 +17,21 @@ The trigger was one app that **pinned two models from one provider**. When that 
 
 Over the last 7 days in production it handled **45,365 calls from 14 apps; 96.3% got an answer.** Only **46.6%** were answered by the first model tried, so without fallback more than half of all calls would have needed a retry by hand or failed. The registry behind it has 76 models across 18 providers.
 
+## Try it in one line
+
+```bash
+export GROQ_API_KEY=...            # or OPENROUTER_API_KEY (both have free tiers), or just run Ollama
+npx llm-route "Name three uses for SQLite"
+npx llm-route --json 'Return only JSON: {"names":[three cat names]}'
+npx llm-route --list               # the models it found
+```
+
+The command names no models. It asks each provider which models it serves today and skips speech and safety-classifier models. While this README was being written, Groq and OpenRouter had both retired the models our own example named, and the command still answered.
+
 ## Run it
 
 ```bash
-npm test                         # 14 tests, no network
+npm test                         # 17 tests, no network
 GROQ_API_KEY=... node examples/ask.js "Name three uses for SQLite"
 ```
 
@@ -57,6 +68,14 @@ Every rule below is in `src/router.js`; most are pinned by tests in `test/router
 - **Models resting after their own 429 go last**, retired models are removed before they cost an attempt, and **private prompts never reach anonymous providers** (only prompts marked `privacy: 'public'` do).
 - **`chain()`** returns exactly the list `ask()` would try, for callers that run their own validation loop, so a loop cannot walk the whole registry.
 
+## How it compares
+
+- **LiteLLM Router** (Python) has fallbacks, retries and per-deployment cooldowns (`allowed_fails`, `cooldown_time`), and is usually run as a proxy server. llm-route is a small in-process Node library with nothing to deploy.
+- **OpenRouter** can fall back across a `models` list, as a hosted service you pay through. llm-route calls providers directly with your own keys, including free tiers and a local Ollama.
+- **Portkey** gateway takes fallback and load-balancing configs. Same trade as LiteLLM: more features, one more service to run.
+
+What llm-route does that the others don't do by default: private prompts never reach anonymous providers, JSON callers try non-thinking models first without dropping thinking models, and health is shared by every app on the machine.
+
 ## Files
 
 | File | What |
@@ -64,7 +83,8 @@ Every rule below is in `src/router.js`; most are pinned by tests in `test/router
 | `src/router.js` | Ranking, candidate order, attempt loop, `ask()` and `chain()` |
 | `src/health.js` | In-memory provider health: error rate window, 429 throttling, payment-gated detection |
 | `src/openai-compatible.js` | A `call()` for any OpenAI-compatible chat endpoint; keys from environment variables |
-| `examples/ask.js` | Runnable example |
+| `bin/llm-route.js` | The `npx llm-route` command: finds today's models per provider, then asks |
+| `examples/ask.js` | Wiring the router by hand with your own model table |
 
 The production version has extra fallbacks that depend on private infrastructure; they are not included.
 

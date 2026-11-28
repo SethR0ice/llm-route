@@ -7,5 +7,17 @@
   "scripts": {
     "test": "node --test test/*.test.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "llm-route": "bin/llm-route.js"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ]
 }
